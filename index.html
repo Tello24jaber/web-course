@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClothingHub - Premium Fashion Online</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="/index.html" class="logo">ClothingHub</a>
+      <ul class="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/shop.html">Shop</a></li>
+        <li class="auth-links">
+          <a href="/auth.html">Sign In</a>
+        </li>
+        <li class="user-links" style="display: none;">
+          <a href="/account.html">Account</a>
+        </li>
+        <li class="user-links" style="display: none;">
+          <a href="/orders.html">Orders</a>
+        </li>
+        <li class="admin-link" style="display: none;">
+          <a href="/admin.html">Admin</a>
+        </li>
+        <li class="user-links" style="display: none;">
+          <a href="#" id="logoutBtn">Logout</a>
+        </li>
+        <li>
+          <a href="/cart.html" class="cart-link">
+            🛒 Cart
+            <span class="cart-count">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Discover Your Style</h1>
+      <p>Premium clothing for the modern lifestyle</p>
+      <a href="/shop.html" class="btn btn-primary btn-large">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- Featured Categories -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Shop by Category</h2>
+      <div class="categories-grid">
+        <a href="/shop.html?category=Hoodies" class="category-card">
+          <div class="category-image">
+            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&h=500&fit=crop" alt="Hoodies">
+          </div>
+          <h3>Hoodies</h3>
+        </a>
+        <a href="/shop.html?category=T-Shirts" class="category-card">
+          <div class="category-image">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=500&fit=crop" alt="T-Shirts">
+          </div>
+          <h3>T-Shirts</h3>
+        </a>
+        <a href="/shop.html?category=Pants" class="category-card">
+          <div class="category-image">
+            <img src="https://images.unsplash.com/photo-1542272454315-7f6d6210df13?w=400&h=500&fit=crop" alt="Pants">
+          </div>
+          <h3>Pants</h3>
+        </a>
+        <a href="/shop.html?category=Shoes" class="category-card">
+          <div class="category-image">
+            <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=500&fit=crop" alt="Shoes">
+          </div>
+          <h3>Shoes</h3>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="section section-gray">
+    <div class="container">
+      <h2 class="section-title">Featured Products</h2>
+      <div class="products-grid" id="featuredProducts">
+        <!-- Products will be loaded here -->
+      </div>
+      <div class="text-center" style="margin-top: 2rem;">
+        <a href="/shop.html" class="btn btn-secondary">View All Products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>ClothingHub</h3>
+          <p>Premium fashion for everyone</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/shop.html">Shop</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ClothingHub. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Supabase JS Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <script type="module">
+    import { updateNavbar, createProductCard } from './js/ui.js';
+    import { getProducts } from './js/api.js';
+    import { signOut } from './js/auth.js';
+
+    // Initialize
+    async function init() {
+      await updateNavbar();
+      await loadFeaturedProducts();
+      
+      // Logout handler
+      const logoutBtn = document.getElementById('logoutBtn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          await signOut();
+        });
+      }
+    }
+
+    // Load featured products
+    async function loadFeaturedProducts() {
+      const container = document.getElementById('featuredProducts');
+      const result = await getProducts({ sortBy: 'newest' });
+      
+      if (result.success && result.data.length > 0) {
+        const featured = result.data.slice(0, 4);
+        container.innerHTML = featured.map(product => createProductCard(product)).join('');
+      } else {
+        container.innerHTML = '<p>No products available</p>';
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

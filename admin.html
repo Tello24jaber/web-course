@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - ClothingHub</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="/index.html" class="logo">ClothingHub</a>
+      <ul class="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/shop.html">Shop</a></li>
+        <li class="user-links">
+          <a href="/account.html">Account</a>
+        </li>
+        <li class="user-links">
+          <a href="/orders.html">Orders</a>
+        </li>
+        <li class="admin-link">
+          <a href="/admin.html" class="active">Admin</a>
+        </li>
+        <li class="user-links">
+          <a href="#" id="logoutBtn">Logout</a>
+        </li>
+        <li>
+          <a href="/cart.html" class="cart-link">
+            🛒 Cart
+            <span class="cart-count">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Admin Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Admin Dashboard</h1>
+      <p>Manage products, orders, and inventory</p>
+    </div>
+  </section>
+
+  <!-- Admin Content -->
+  <section class="section">
+    <div class="container">
+      <!-- Tabs -->
+      <div class="admin-tabs">
+        <button class="tab-btn active" id="productsTab">Products</button>
+        <button class="tab-btn" id="ordersTab">Customer Orders</button>
+      </div>
+
+      <!-- Products Section -->
+      <div id="productsSection" class="tab-content active">
+        <div class="admin-header">
+          <h2>Products</h2>
+          <button class="btn btn-primary" id="addProductBtn">+ Add Product</button>
+        </div>
+
+        <div class="table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Sizes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody">
+              <tr>
+                <td colspan="7">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Orders Section -->
+      <div id="ordersSection" class="tab-content">
+        <div class="admin-header">
+          <h2>All Customer Orders</h2>
+        </div>
+
+        <div class="table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Update Status</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              <tr>
+                <td colspan="7">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Modal -->
+  <div id="productModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add Product</h2>
+        <button class="close-modal">&times;</button>
+      </div>
+      <form id="productForm">
+        <div class="form-group">
+          <label for="name">Product Name *</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="3"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="price">Price ($) *</label>
+            <input type="number" id="price" name="price" step="0.01" min="0" required>
+          </div>
+          <div class="form-group">
+            <label for="stock">Stock *</label>
+            <input type="number" id="stock" name="stock" min="0" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="category">Category *</label>
+            <select id="category" name="category" required>
+              <option value="">Select Category</option>
+              <option value="Hoodies">Hoodies</option>
+              <option value="T-Shirts">T-Shirts</option>
+              <option value="Pants">Pants</option>
+              <option value="Shoes">Shoes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sizes">Sizes (comma-separated) *</label>
+            <input type="text" id="sizes" name="sizes" placeholder="S,M,L,XL" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="productImages">Product Images</label>
+          <input type="file" id="productImages" accept="image/jpeg,image/png,image/webp" multiple>
+          <small>Max 5MB per image. Formats: JPG, PNG, WEBP</small>
+        </div>
+
+        <div id="imagePreview" class="image-preview">
+          <!-- Image previews will appear here -->
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>ClothingHub</h3>
+          <p>Premium fashion for everyone</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/shop.html">Shop</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ClothingHub. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Supabase JS Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="/js/admin.js"></script>
+  
+  <script type="module">
+    import { signOut } from './js/auth.js';
+
+    // Logout handler
+    const logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        await signOut();
+      });
+    }
+  </script>
+</body>
+</html>

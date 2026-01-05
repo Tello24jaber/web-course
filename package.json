@@ -1,0 +1,22 @@
+{
+  "name": "clothinghub-ecommerce",
+  "version": "1.0.0",
+  "description": "A fully functional clothing e-commerce web application built with vanilla HTML, CSS, JavaScript, and Supabase",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -p 8000 -o",
+    "dev": "npx http-server -p 8000 -o"
+  },
+  "keywords": [
+    "ecommerce",
+    "clothing",
+    "supabase",
+    "vanilla-javascript",
+    "html",
+    "css"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop - ClothingHub</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="./index.html" class="logo">ClothingHub</a>
+      <ul class="nav-links">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="../shop.html" class="active">Shop</a></li>
+        <li class="auth-links">
+          <a href="./auth.html">Sign In</a>
+        </li>
+        <li class="user-links" style="display: none;">
+          <a href="./account.html">Account</a>
+        </li>
+        <li class="user-links" style="display: none;">
+          <a href="./orders.html">Orders</a>
+        </li>
+        <li class="admin-link" style="display: none;">
+          <a href="./admin.html">Admin</a>
+        </li>
+        <li class="user-links" style="display: none;">
+          <a href="#" id="logoutBtn">Logout</a>
+        </li>
+        <li>
+          <a href="./cart.html" class="cart-link">
+            🛒 Cart
+            <span class="cart-count">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Shop Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Shop All Products</h1>
+      <p>Discover our complete collection</p>
+    </div>
+  </section>
+
+  <!-- Shop Content -->
+  <section class="section">
+    <div class="container">
+      <!-- Filters -->
+      <div class="shop-filters">
+        <div class="filter-group">
+          <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Search products..." 
+            class="search-input"
+          >
+        </div>
+        <div class="filter-group">
+          <select id="categoryFilter" class="filter-select">
+            <option value="all">All Categories</option>
+            <option value="Hoodies">Hoodies</option>
+            <option value="T-Shirts">T-Shirts</option>
+            <option value="Pants">Pants</option>
+            <option value="Shoes">Shoes</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <select id="sortFilter" class="filter-select">
+            <option value="newest">Newest First</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <span id="productCount" class="product-count">0 products</span>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="productsGrid">
+        <!-- Products will be loaded here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>ClothingHub</h3>
+          <p>Premium fashion for everyone</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="./shop.html">Shop</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ClothingHub. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Supabase JS Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="./js/shop.js"></script>
+  
+  <script type="module">
+    import { signOut } from './js/auth.js';
+
+    // Logout handler
+    const logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        await signOut();
+      });
+    }
+
+    // Apply category filter from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const category = urlParams.get('category');
+    if (category) {
+      const categoryFilter = document.getElementById('categoryFilter');
+      if (categoryFilter) {
+        categoryFilter.value = category;
+        categoryFilter.dispatchEvent(new Event('change'));
+      }
+    }
+  </script>
+</body>
+</html>

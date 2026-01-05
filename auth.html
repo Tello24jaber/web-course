@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - ClothingHub</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="/index.html" class="logo">ClothingHub</a>
+      <ul class="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/shop.html">Shop</a></li>
+        <li><a href="/auth.html" class="active">Sign In</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Auth Content -->
+  <section class="section">
+    <div class="container">
+      <div class="auth-container">
+        <div class="auth-card">
+          <!-- Tabs -->
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="signin">Sign In</button>
+            <button class="auth-tab" data-tab="signup">Sign Up</button>
+          </div>
+
+          <!-- Sign In Form -->
+          <form id="signinForm" class="auth-form active">
+            <h2>Welcome Back</h2>
+            <p class="auth-subtitle">Sign in to your account</p>
+
+            <div class="form-group">
+              <label for="signinEmail">Email</label>
+              <input type="email" id="signinEmail" name="email" required>
+            </div>
+
+            <div class="form-group">
+              <label for="signinPassword">Password</label>
+              <input type="password" id="signinPassword" name="password" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-large">Sign In</button>
+          </form>
+
+          <!-- Sign Up Form -->
+          <form id="signupForm" class="auth-form">
+            <h2>Create Account</h2>
+            <p class="auth-subtitle">Join ClothingHub today</p>
+
+            <div class="form-group">
+              <label for="signupName">Full Name</label>
+              <input type="text" id="signupName" name="fullName" required>
+            </div>
+
+            <div class="form-group">
+              <label for="signupEmail">Email</label>
+              <input type="email" id="signupEmail" name="email" required>
+            </div>
+
+            <div class="form-group">
+              <label for="signupPassword">Password</label>
+              <input type="password" id="signupPassword" name="password" minlength="6" required>
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password</label>
+              <input type="password" id="confirmPassword" name="confirmPassword" minlength="6" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-large">Sign Up</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>ClothingHub</h3>
+          <p>Premium fashion for everyone</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/shop.html">Shop</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ClothingHub. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Supabase JS Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <script type="module">
+    import { signIn, signUp, getSession } from './js/auth.js';
+    import { setButtonLoading, showToast, validateEmail, showFieldError, clearFieldError } from './js/ui.js';
+
+    const signinForm = document.getElementById('signinForm');
+    const signupForm = document.getElementById('signupForm');
+    const authTabs = document.querySelectorAll('.auth-tab');
+
+    // Check if already logged in
+    async function checkAuth() {
+      const session = await getSession();
+      if (session) {
+        const params = new URLSearchParams(window.location.search);
+        const returnUrl = params.get('return') || '/index.html';
+        window.location.href = decodeURIComponent(returnUrl);
+      }
+    }
+
+    // Setup tabs
+    authTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const tabName = tab.dataset.tab;
+        
+        // Update tabs
+        authTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        
+        // Update forms
+        if (tabName === 'signin') {
+          signinForm.classList.add('active');
+          signupForm.classList.remove('active');
+        } else {
+          signupForm.classList.add('active');
+          signinForm.classList.remove('active');
+        }
+      });
+    });
+
+    // Clear errors on input
+    document.querySelectorAll('input').forEach(input => {
+      input.addEventListener('input', () => clearFieldError(input));
+    });
+
+    // Sign in handler
+    signinForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const formData = new FormData(signinForm);
+      const email = formData.get('email');
+      const password = formData.get('password');
+
+      if (!validateEmail(email)) {
+        showFieldError(signinForm.email, 'Please enter a valid email');
+        return;
+      }
+
+      const submitBtn = signinForm.querySelector('button[type="submit"]');
+      setButtonLoading(submitBtn, true);
+
+      const result = await signIn(email, password);
+
+      setButtonLoading(submitBtn, false);
+
+      if (result.success) {
+        const params = new URLSearchParams(window.location.search);
+        const returnUrl = params.get('return') || '/index.html';
+        window.location.href = decodeURIComponent(returnUrl);
+      }
+    });
+
+    // Sign up handler
+    signupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const formData = new FormData(signupForm);
+      const fullName = formData.get('fullName');
+      const email = formData.get('email');
+      const password = formData.get('password');
+      const confirmPassword = formData.get('confirmPassword');
+
+      // Validate
+      if (!validateEmail(email)) {
+        showFieldError(signupForm.email, 'Please enter a valid email');
+        return;
+      }
+
+      if (password.length < 6) {
+        showFieldError(signupForm.password, 'Password must be at least 6 characters');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showFieldError(signupForm.confirmPassword, 'Passwords do not match');
+        return;
+      }
+
+      const submitBtn = signupForm.querySelector('button[type="submit"]');
+      setButtonLoading(submitBtn, true);
+
+      const result = await signUp(email, password, fullName);
+
+      setButtonLoading(submitBtn, false);
+
+      if (result.success) {
+        // Auto sign in after signup
+        setTimeout(async () => {
+          const signInResult = await signIn(email, password);
+          if (signInResult.success) {
+            const params = new URLSearchParams(window.location.search);
+            const returnUrl = params.get('return') || '/index.html';
+            window.location.href = decodeURIComponent(returnUrl);
+          }
+        }, 1000);
+      }
+    });
+
+    checkAuth();
+  </script>
+</body>
+</html>

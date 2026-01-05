@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders - ClothingHub</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="/index.html" class="logo">ClothingHub</a>
+      <ul class="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/shop.html">Shop</a></li>
+        <li class="auth-links">
+          <a href="/auth.html">Sign In</a>
+        </li>
+        <li class="user-links" style="display: none;">
+          <a href="/account.html">Account</a>
+        </li>
+        <li class="user-links" style="display: none;">
+          <a href="/orders.html" class="active">Orders</a>
+        </li>
+        <li class="admin-link" style="display: none;">
+          <a href="/admin.html">Admin</a>
+        </li>
+        <li class="user-links" style="display: none;">
+          <a href="#" id="logoutBtn">Logout</a>
+        </li>
+        <li>
+          <a href="/cart.html" class="cart-link">
+            🛒 Cart
+            <span class="cart-count">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Orders Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>My Orders</h1>
+      <p>Track and view your order history</p>
+    </div>
+  </section>
+
+  <!-- Orders Content -->
+  <section class="section">
+    <div class="container">
+      <div id="ordersContainer">
+        <!-- Orders will be loaded here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>ClothingHub</h3>
+          <p>Premium fashion for everyone</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/shop.html">Shop</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ClothingHub. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Supabase JS Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="/js/orders.js"></script>
+  
+  <script type="module">
+    import { signOut } from './js/auth.js';
+
+    // Logout handler
+    const logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        await signOut();
+      });
+    }
+  </script>
+</body>
+</html>
